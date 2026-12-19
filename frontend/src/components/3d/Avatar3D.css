@@ -1,0 +1,90 @@
+
+.avatar3d-studio {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.avatar3d-scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.avatar3d-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.avatar3d-aura {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(131, 87, 231, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.avatar3d-controls {
+  position: absolute;
+  z-index: 10;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+}
+
+.avatar3d-controls button {
+  padding: 9px 12px;
+  border: 1px solid rgba(170, 151, 226, 0.4);
+  border-radius: 30px;
+  background: rgba(18, 20, 50, 0.88);
+  color: #f5efff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.avatar3d-controls button.active {
+  border-color: transparent;
+  background: linear-gradient(
+    110deg,
+    #f09bdc,
+    #86b7ff
+  );
+  color: #181629;
+}
+
+.avatar3d-controls button:hover {
+  filter: brightness(1.1);
+}
+
+.avatar3d-error {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  color: #ffe0ef;
+  text-align: center;
+  background: #15132c;
+}

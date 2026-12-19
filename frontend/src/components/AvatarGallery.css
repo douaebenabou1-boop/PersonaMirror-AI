@@ -1,0 +1,745 @@
+
+/* =========================================
+   PERSONAMIRROR AI — AVATAR GALLERY
+   Desktop : un seul écran, sans scroll
+========================================= */
+
+.avatar-gallery-page,
+.avatar-gallery-page * {
+  box-sizing: border-box;
+}
+
+.avatar-gallery-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  color: #f7f3ff;
+  background:
+    radial-gradient(
+      ellipse at 8% 12%,
+      rgba(120, 58, 168, 0.36),
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 88% 90%,
+      rgba(49, 84, 168, 0.27),
+      transparent 45%
+    ),
+    #090b20;
+  font-family: inherit;
+}
+
+.gallery-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.65;
+  background-image:
+    radial-gradient(#d8c8ff 1px, transparent 1px),
+    radial-gradient(#87bbff 1px, transparent 1px);
+  background-size: 190px 170px, 260px 230px;
+  background-position: 35px 30px, 110px 90px;
+}
+
+.gallery-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.14;
+}
+
+.gallery-glow-one {
+  left: -130px;
+  top: 5%;
+  background: #b25cff;
+}
+
+.gallery-glow-two {
+  right: -120px;
+  bottom: -100px;
+  background: #5a8bff;
+}
+
+.avatar-gallery-container {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1700px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.gallery-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.gallery-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.gallery-brand em {
+  font-style: normal;
+  color: #c59af4;
+}
+
+.gallery-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #e58bd9, #7771f6);
+  font-size: 26px;
+}
+
+.gallery-back {
+  padding: 10px 17px;
+  border: 1px solid #a69bd355;
+  border-radius: 15px;
+  background: #ffffff0b;
+  color: #f3efff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gallery-back:hover {
+  background: #ffffff19;
+}
+
+/* TITRE */
+
+.gallery-heading {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.gallery-eyebrow,
+.gallery-small-label,
+.gallery-preview-label {
+  color: #d5b0fb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.gallery-heading h1 {
+  margin: 5px 0;
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.1;
+}
+
+.gallery-heading h1 span {
+  background: linear-gradient(90deg, #f29bd7, #86b5ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.gallery-heading p {
+  margin: 6px 0 0;
+  color: #bbc5e5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* CONTENU PRINCIPAL */
+
+.gallery-layout {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.06fr)
+    minmax(0, 0.94fr);
+  gap: 17px;
+  overflow: hidden;
+}
+
+.gallery-preview,
+.gallery-options {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid #8372b75c;
+  border-radius: 26px;
+  background: rgba(24, 25, 57, 0.92);
+}
+
+/* APERÇU 3D */
+
+.gallery-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.gallery-preview-top {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery-live-badge {
+  padding: 7px 11px;
+  border: 1px solid #7baeff55;
+  border-radius: 30px;
+  color: #9bcbff;
+  background: #668efb14;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gallery-avatar-canvas {
+  position: relative;
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse at 50% 55%,
+      #4031837a,
+      transparent 68%
+    ),
+    #0a0e28;
+}
+
+.gallery-preview-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ac8af12b;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 75%;
+  aspect-ratio: 1;
+}
+
+.orbit-two {
+  width: 52%;
+  aspect-ratio: 1;
+}
+
+.gallery-preview-light {
+  position: absolute;
+  inset: 15%;
+  background: radial-gradient(
+    circle,
+    #8b65eb20,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.gallery-model {
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gallery-model > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+.gallery-avatar-details {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gallery-avatar-details h2 {
+  margin: 4px 0;
+  font-size: 23px;
+}
+
+.gallery-avatar-details p {
+  margin: 0;
+  color: #b7c2df;
+  font-size: 12px;
+}
+
+.gallery-category {
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #a78fe62b;
+  border: 1px solid #ae94ed55;
+  color: #e0cfff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* PANNEAU DES AVATARS */
+
+.gallery-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.gallery-options-header {
+  flex: 0 0 auto;
+}
+
+.gallery-options-header h2 {
+  margin: 6px 0;
+  font-size: clamp(21px, 2.3vw, 29px);
+}
+
+.gallery-options-header p {
+  margin: 0;
+  color: #b7c2df;
+  font-size: 12px;
+}
+
+.gallery-filters {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.gallery-filters button {
+  padding: 8px 6px;
+  border: 1px solid #ffffff2a;
+  border-radius: 11px;
+  background: #ffffff0a;
+  color: #e1d9f6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gallery-filters button.active {
+  border-color: #c6a9fa;
+  background: #a78ce43a;
+  color: white;
+}
+
+/* SIX AVATARS SUR DEUX LIGNES */
+
+.gallery-grid {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  overflow: hidden;
+}
+
+.gallery-option {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #ffffff2a;
+  border-radius: 16px;
+  background: #ffffff0b;
+  color: #f5f1ff;
+  cursor: pointer;
+}
+
+.gallery-option:hover {
+  border-color: #c5a5ff;
+  background: #b29bef1c;
+}
+
+.gallery-option.selected {
+  border-color: #c7a8ff;
+  background: #a98eea2b;
+}
+
+.gallery-option-icon {
+  width: clamp(30px, 3vw, 43px);
+  height: clamp(30px, 3vw, 43px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 22px;
+}
+
+.gallery-option strong {
+  font-size: 13px;
+}
+
+.gallery-option small {
+  font-size: 10px;
+  color: #b9c3df;
+}
+
+.gallery-selected-check {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  color: #9cd0ff;
+  font-size: 17px;
+}
+
+.gallery-selection-info {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid #a58fe74a;
+  border-radius: 12px;
+  background: #ac8ae91a;
+}
+
+.gallery-selection-icon {
+  color: #dbb5ff;
+  font-size: 21px;
+}
+
+.gallery-selection-info p {
+  margin: 0;
+  color: #d6d0eb;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.gallery-confirm {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #ef9cdb, #86b6ff);
+  color: #17172a;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gallery-confirm:hover {
+  filter: brightness(1.08);
+}
+
+.gallery-note {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: center;
+  color: #aeb8d8;
+  font-size: 10px;
+}
+
+/* FOOTER */
+
+.gallery-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9ba7cc;
+  font-size: 10px;
+}
+
+/* ORDINATEURS AVEC PEU DE HAUTEUR */
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .avatar-gallery-container {
+    padding: 8px 22px;
+    gap: 7px;
+  }
+
+  .gallery-brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .gallery-heading h1 {
+    font-size: 31px;
+  }
+
+  .gallery-heading p {
+    font-size: 11px;
+  }
+
+  .gallery-preview,
+  .gallery-options {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .gallery-options-header h2 {
+    font-size: 21px;
+  }
+
+  .gallery-option-icon {
+    width: 31px;
+    height: 31px;
+    font-size: 17px;
+  }
+
+  .gallery-option {
+    gap: 3px;
+  }
+
+  .gallery-confirm {
+    padding: 9px;
+  }
+
+  .gallery-selection-info {
+    padding: 6px 9px;
+  }
+}
+
+/* TABLETTES ET TÉLÉPHONES */
+
+@media (max-width: 900px) {
+  .avatar-gallery-page {
+    position: relative;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .avatar-gallery-container {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .gallery-layout {
+    flex: none;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .gallery-preview {
+    height: 470px;
+  }
+
+  .gallery-avatar-canvas {
+    flex: 1;
+    height: auto;
+  }
+
+  .gallery-options {
+    height: auto;
+  }
+
+  .gallery-grid {
+    flex: none;
+    height: auto;
+    grid-template-rows: auto;
+  }
+
+  .gallery-option {
+    min-height: 105px;
+  }
+}
+
+@media (max-width: 550px) {
+  .gallery-brand {
+    font-size: 16px;
+  }
+
+  .gallery-brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .gallery-heading h1 {
+    font-size: 31px;
+  }
+
+  .gallery-heading p {
+    font-size: 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-option {
+    min-height: 105px;
+  }
+
+  .gallery-footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Aperçu principal de l'avatar illustré */
+
+.gallery-illustrated-preview {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gallery-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: galleryPortraitAppear 0.45s ease both;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes galleryPortraitAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Miniatures des six avatars */
+
+.gallery-option-portrait {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(186, 163, 255, 0.35);
+  background: #111a38;
+  transition: transform 0.25s ease;
+}
+
+.gallery-option-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-option:hover .gallery-option-portrait {
+  transform: scale(1.06);
+}
+
+.gallery-option.selected .gallery-option-portrait {
+  border-color: #bd9aff;
+  box-shadow: 0 0 18px rgba(168, 119, 255, 0.35);
+}
+
+@media (max-width: 650px) {
+  .gallery-option-portrait {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+  }
+}
+
+/* Galerie : portraits plus grands et mieux cadrés */
+
+.gallery-grid .gallery-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 165px;
+  padding: 12px 8px;
+  gap: 5px;
+}
+
+.gallery-grid .gallery-option-portrait {
+  display: block;
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  margin: 0 0 6px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid rgba(185, 155, 255, 0.3);
+}
+
+.gallery-grid .gallery-option-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.gallery-grid .gallery-option strong {
+  font-size: 14px;
+}
+
+.gallery-grid .gallery-option small {
+  font-size: 11px;
+}
+
+/* Grand portrait */
+
+.gallery-illustrated-preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-preview-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 20px;
+}

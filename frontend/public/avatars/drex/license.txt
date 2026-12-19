@@ -1,0 +1,11 @@
+Model Information:
+* title:	DREX – Human 3D Character
+* source:	https://sketchfab.com/3d-models/drex-human-3d-character-9e20ab49ceb147b2a1e867187258c370
+* author:	Sunny (https://sketchfab.com/sanaullahrais)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "DREX – Human 3D Character" (https://sketchfab.com/3d-models/drex-human-3d-character-9e20ab49ceb147b2a1e867187258c370) by Sunny (https://sketchfab.com/sanaullahrais) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
